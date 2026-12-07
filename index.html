@@ -1,1 +1,191 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProductIA - Générateur de fiches produits</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090b12;color:#f5f5f5;min-height:100vh}
+header{height:75px;border-bottom:1px solid #252735;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#9274ff}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:#aaa;text-decoration:none;font-size:14px}
+.container{max-width:1100px;margin:65px auto;padding:0 22px}
+.hero{text-align:center;margin-bottom:45px}
+.tag{display:inline-block;color:#b9a7ff;background:#211b38;border:1px solid #45356e;padding:8px 14px;border-radius:30px;font-size:12px;margin-bottom:20px}
+h1{font-size:clamp(34px,6vw,54px);letter-spacing:-2px;margin-bottom:16px}
+h1 span{color:#a48bff}
+.hero p{color:#9da1b3;line-height:1.6}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#121522;border:1px solid #292d3e;border-radius:16px;padding:27px}
+h2{font-size:20px;margin-bottom:23px}
+label{display:block;color:#c5c6d1;font-size:13px;margin:18px 0 9px}
+input,textarea,select{width:100%;background:#0b0e18;border:1px solid #303448;border-radius:9px;padding:13px;color:white;font-size:14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#9678ff}
+textarea{resize:vertical;min-height:85px}
+select option{background:#121522}
+button{border:0;border-radius:9px;padding:14px 18px;font-weight:bold;cursor:pointer;font-size:14px}
+.generate{width:100%;margin-top:23px;background:linear-gradient(100deg,#7654e8,#a17bff);color:white}
+.generate:hover{opacity:.9}
+.result{background:#0b0e18;border:1px solid #303448;border-radius:10px;padding:17px;min-height:260px;line-height:1.7;color:#d4d5e0;white-space:pre-wrap;font-size:14px}
+.result-actions{display:flex;gap:10px;margin-top:13px}
+.result-actions button{background:#25283a;color:white;flex:1}
+.placeholder{color:#777e91}
+footer{text-align:center;padding:35px;color:#666;font-size:12px}
+@media(max-width:750px){.panel{grid-template-columns:1fr}.container{margin:40px auto}nav{gap:10px}nav a{font-size:12px}header{padding:0 5%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Product<span>IA</span>.</div>
+ <nav>
+  <a href="#generateur">Générateur</a>
+  <a href="#resultat">Résultats</a>
+ </nav>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <div class="tag">✦ TON ASSISTANT E-COMMERCE</div>
+  <h1>Vends mieux avec <span>ProductIA.</span></h1>
+  <p>Crée des fiches produits professionnelles en quelques secondes.<br>Simple, rapide et pensé pour les boutiques en ligne.</p>
+ </section>
+
+ <section class="panel" id="generateur">
+  <div class="card">
+   <h2>✦ Informations du produit</h2>
+
+   <label>Nom du produit</label>
+   <input id="name" placeholder="Ex : Veste noire premium">
+
+   <label>Catégorie</label>
+   <select id="category">
+    <option>Vêtements</option>
+    <option>Chaussures</option>
+    <option>Accessoires</option>
+    <option>Technologie</option>
+    <option>Maison</option>
+    <option>Beauté</option>
+    <option>Autre</option>
+   </select>
+
+   <label>Caractéristiques du produit</label>
+   <textarea id="features" placeholder="Ex : coton, confortable, coupe moderne..."></textarea>
+
+   <label>Public cible</label>
+   <select id="audience">
+    <option>Tout public</option>
+    <option>Homme</option>
+    <option>Femme</option>
+    <option>Enfant</option>
+   </select>
+
+   <label>Style de rédaction</label>
+   <select id="style">
+    <option value="premium">Premium / Luxe</option>
+    <option value="simple">Simple et efficace</option>
+    <option value="marketing">Commercial et vendeur</option>
+   </select>
+
+   <button class="generate" onclick="generate()">✦ Générer ma fiche produit</button>
+  </div>
+
+  <div class="card" id="resultat">
+   <h2>✧ Ta fiche produit</h2>
+   <div class="result placeholder" id="output">Ton résultat apparaîtra ici après la génération de ta fiche produit.</div>
+   <div class="result-actions">
+    <button onclick="copyResult()">Copier le texte</button>
+    <button onclick="downloadResult()">Télécharger</button>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ ProductIA © 2026 — Créé pour simplifier le commerce en ligne.
+</footer>
+
+<script>
+function generate(){
+ const name=document.getElementById('name').value.trim();
+ const category=document.getElementById('category').value;
+ const features=document.getElementById('features').value.trim();
+ const audience=document.getElementById('audience').value;
+ const style=document.getElementById('style').value;
+ const output=document.getElementById('output');
+
+ if(!name){
+  alert("Entre d'abord le nom de ton produit.");
+  return;
+ }
+
+ const detail=features || "Un design soigné et une utilisation agréable au quotidien.";
+ let intro,description,argument;
+
+ if(style==="premium"){
+  intro=`Découvrez ${name}, une pièce pensée pour apporter une touche d'élégance à votre quotidien.`;
+  description=`Avec son style travaillé, ${name} s'intègre facilement à votre univers. ${detail}`;
+  argument="Un choix idéal pour celles et ceux qui apprécient le style et les détails.";
+ }else if(style==="marketing"){
+  intro=`Donnez une nouvelle dimension à votre style avec ${name} !`;
+  description=`Faites-vous plaisir avec un produit conçu pour répondre à vos envies. ${detail}`;
+  argument="Ajoutez-le à votre sélection et profitez d'un style qui vous ressemble.";
+ }else{
+  intro=`Découvrez ${name}.`;
+  description=`Un produit de la catégorie ${category.toLowerCase()}, adapté à ${audience.toLowerCase()}. ${detail}`;
+  argument="Un produit pratique à intégrer à votre quotidien.";
+ }
+
+ const result=`${name.toUpperCase()}
+
+${intro}
+
+DESCRIPTION
+${description}
+
+CARACTÉRISTIQUES
+${detail}
+
+POUR QUI ?
+${audience}
+
+POURQUOI LE CHOISIR ?
+${argument}
+
+MOTS-CLÉS
+${name}, ${category}, tendance, qualité, boutique en ligne`;
+
+ output.textContent=result;
+ output.classList.remove('placeholder');
+}
+
+function copyResult(){
+ const text=document.getElementById('output').textContent;
+ if(!text || document.getElementById('output').classList.contains('placeholder')){
+  alert("Génère d'abord une fiche produit.");
+  return;
+ }
+ navigator.clipboard.writeText(text).then(()=>alert("Fiche copiée !"));
+}
+
+function downloadResult(){
+ const output=document.getElementById('output');
+ if(output.classList.contains('placeholder')){
+  alert("Génère d'abord une fiche produit.");
+  return;
+ }
+ const blob=new Blob([output.textContent],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="fiche-productia.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
+
